@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearBound — Court-Aligned Decision Support for High-Conflict Co-Parenting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', -apple-system, sans-serif; color: #1a1a2e; line-height: 1.6; }
+
+/* NAV */
+nav { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); z-index: 100; border-bottom: 1px solid #e8e8ef; }
+.nav-inner { max-width: 1140px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 22px; font-weight: 800; color: #1a1a2e; letter-spacing: -0.5px; }
+.logo span { color: #2563eb; }
+.nav-cta { background: #2563eb; color: white; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; transition: background 0.2s; }
+.nav-cta:hover { background: #1d4ed8; }
+
+/* HERO */
+.hero { padding: 140px 24px 80px; text-align: center; background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%); }
+.hero-badge { display: inline-block; background: #eff6ff; color: #2563eb; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 24px; border: 1px solid #bfdbfe; }
+.hero h1 { font-size: 52px; font-weight: 800; line-height: 1.1; max-width: 800px; margin: 0 auto 24px; letter-spacing: -1.5px; color: #0f172a; }
+.hero h1 em { font-style: normal; color: #2563eb; }
+.hero p { font-size: 20px; color: #475569; max-width: 620px; margin: 0 auto 40px; line-height: 1.7; font-weight: 400; }
+.hero-cta { display: inline-block; background: #2563eb; color: white; padding: 16px 40px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 17px; transition: all 0.2s; box-shadow: 0 4px 14px rgba(37,99,235,0.3); }
+.hero-cta:hover { background: #1d4ed8; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,99,235,0.4); }
+.hero-sub { margin-top: 16px; font-size: 14px; color: #94a3b8; }
+
+/* COST COMPARISON */
+.cost-bar { background: #0f172a; padding: 60px 24px; text-align: center; }
+.cost-bar h2 { color: white; font-size: 28px; font-weight: 700; margin-bottom: 40px; }
+.cost-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 900px; margin: 0 auto; }
+.cost-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 32px 24px; }
+.cost-card .price { font-size: 36px; font-weight: 800; color: #f87171; margin-bottom: 4px; }
+.cost-card .label { color: #94a3b8; font-size: 14px; font-weight: 500; }
+.cost-card.highlight { background: rgba(37,99,235,0.15); border-color: #2563eb; }
+.cost-card.highlight .price { color: #60a5fa; }
+.cost-vs { color: #64748b; font-size: 14px; margin-top: 32px; }
+
+/* PROBLEM */
+.problem { padding: 100px 24px; background: #fff; }
+.problem-inner { max-width: 800px; margin: 0 auto; }
+.section-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #2563eb; margin-bottom: 12px; }
+.problem h2 { font-size: 38px; font-weight: 800; margin-bottom: 32px; letter-spacing: -0.5px; }
+.problem-list { list-style: none; }
+.problem-list li { padding: 16px 0; border-bottom: 1px solid #f1f5f9; font-size: 17px; color: #334155; display: flex; align-items: flex-start; gap: 14px; }
+.problem-list li::before { content: "✕"; color: #ef4444; font-weight: 700; font-size: 14px; background: #fef2f2; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+
+/* WHAT IT DOES */
+.features { padding: 100px 24px; background: #f8faff; }
+.features-inner { max-width: 1000px; margin: 0 auto; }
+.features h2 { font-size: 38px; font-weight: 800; margin-bottom: 16px; text-align: center; letter-spacing: -0.5px; }
+.features > .features-inner > p { text-align: center; color: #64748b; font-size: 17px; margin-bottom: 56px; max-width: 600px; margin-left: auto; margin-right: auto; }
+.feat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.feat-card { background: white; border: 1px solid #e2e8f0; border-radius: 14px; padding: 36px; transition: box-shadow 0.2s; }
+.feat-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
+.feat-icon { font-size: 28px; margin-bottom: 16px; }
+.feat-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; color: #0f172a; }
+.feat-card p { color: #64748b; font-size: 15px; line-height: 1.7; }
+
+/* HOW IT WORKS */
+.how { padding: 100px 24px; background: #fff; }
+.how-inner { max-width: 800px; margin: 0 auto; }
+.how h2 { font-size: 38px; font-weight: 800; margin-bottom: 56px; text-align: center; }
+.step { display: flex; gap: 28px; margin-bottom: 48px; align-items: flex-start; }
+.step-num { background: #2563eb; color: white; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; flex-shrink: 0; }
+.step h3 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+.step p { color: #64748b; font-size: 15px; }
+
+/* TRUST */
+.trust { padding: 80px 24px; background: #f8faff; text-align: center; }
+.trust h2 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+.trust p { color: #64748b; max-width: 600px; margin: 0 auto 40px; font-size: 15px; }
+.trust-logos { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; align-items: center; opacity: 0.7; }
+.trust-item { font-size: 13px; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 1px; padding: 12px 20px; background: white; border-radius: 8px; border: 1px solid #e2e8f0; }
+
+/* PRICING */
+.pricing { padding: 100px 24px; background: #fff; text-align: center; }
+.pricing h2 { font-size: 38px; font-weight: 800; margin-bottom: 12px; }
+.pricing > p { color: #64748b; margin-bottom: 48px; font-size: 17px; }
+.price-card { max-width: 440px; margin: 0 auto; background: white; border: 2px solid #2563eb; border-radius: 18px; padding: 48px 40px; box-shadow: 0 8px 40px rgba(37,99,235,0.1); }
+.price-badge { display: inline-block; background: #fef3c7; color: #92400e; padding: 4px 14px; border-radius: 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+.price-amount { font-size: 56px; font-weight: 800; color: #0f172a; }
+.price-amount span { font-size: 18px; color: #94a3b8; font-weight: 500; }
+.price-desc { color: #64748b; font-size: 15px; margin: 16px 0 32px; }
+.price-features { list-style: none; text-align: left; margin-bottom: 36px; }
+.price-features li { padding: 10px 0; font-size: 15px; color: #334155; display: flex; gap: 10px; align-items: center; }
+.price-features li::before { content: "✓"; color: #2563eb; font-weight: 700; }
+.price-cta { display: block; background: #2563eb; color: white; padding: 16px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 17px; transition: background 0.2s; }
+.price-cta:hover { background: #1d4ed8; }
+.price-note { margin-top: 12px; font-size: 13px; color: #94a3b8; }
+
+/* ROI */
+.roi { padding: 80px 24px; background: #0f172a; text-align: center; }
+.roi h2 { color: white; font-size: 32px; font-weight: 800; margin-bottom: 16px; }
+.roi p { color: #94a3b8; font-size: 18px; max-width: 700px; margin: 0 auto; line-height: 1.7; }
+.roi em { color: #60a5fa; font-style: normal; font-weight: 700; }
+
+/* FOUNDER */
+.founder { padding: 100px 24px; background: #fff; }
+.founder-inner { max-width: 740px; margin: 0 auto; text-align: center; }
+.founder h2 { font-size: 32px; font-weight: 800; margin-bottom: 24px; }
+.founder-text { color: #475569; font-size: 17px; line-height: 1.8; }
+.founder-text p { margin-bottom: 20px; }
+.founder-name { font-weight: 700; color: #0f172a; font-size: 18px; margin-top: 32px; }
+.founder-title { color: #64748b; font-size: 14px; }
+
+/* DISCLAIMER */
+.disclaimer { padding: 40px 24px; background: #f8faff; text-align: center; border-top: 1px solid #e2e8f0; }
+.disclaimer p { max-width: 700px; margin: 0 auto; font-size: 12px; color: #94a3b8; line-height: 1.8; }
+
+/* FOOTER */
+footer { padding: 40px 24px; background: #0f172a; text-align: center; }
+footer p { color: #475569; font-size: 13px; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 32px; }
+  .cost-grid { grid-template-columns: 1fr; max-width: 300px; }
+  .feat-grid { grid-template-columns: 1fr; }
+  .problem h2, .features h2, .how h2, .pricing h2 { font-size: 28px; }
+  .price-card { padding: 36px 24px; }
+  .price-amount { font-size: 44px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Clear<span>Bound</span></div>
+    <a href="#pricing" class="nav-cta">Start Free Trial</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">Court-Aligned • Trauma-Informed • Educational</div>
+  <h1>Stop reacting.<br>Start <em>containing.</em></h1>
+  <p>ClearBound is a structured decision-support system for parents navigating high-conflict co-parenting. Reduce escalation. Protect your record. Keep your children out of the middle.</p>
+  <a href="#pricing" class="hero-cta">Start Your 7-Day Free Trial</a>
+  <div class="hero-sub">No commitment. Cancel anytime. Your data stays yours.</div>
+</section>
+
+<section class="cost-bar">
+  <h2>One prevented escalation pays for itself</h2>
+  <div class="cost-grid">
+    <div class="cost-card">
+      <div class="price">$300+</div>
+      <div class="label">One attorney email exchange</div>
+    </div>
+    <div class="cost-card">
+      <div class="price">$2,500+</div>
+      <div class="label">One emergency motion</div>
+    </div>
+    <div class="cost-card highlight">
+      <div class="price">$99</div>
+      <div class="label">ClearBound — per month</div>
+    </div>
+  </div>
+  <div class="cost-vs">Average family law attorney rate: $250–$350/hour</div>
+</section>
+
+<section class="problem">
+  <div class="problem-inner">
+    <div class="section-label">The Problem</div>
+    <h2>High-conflict co-parenting is expensive, exhausting, and damaging</h2>
+    <ul class="problem-list">
+      <li>Reactive messages that escalate instead of resolve</li>
+      <li>Disorganized documentation that weakens your position</li>
+      <li>Emotional responses that get screenshotted and used against you</li>
+      <li>Unnecessary attorney calls that cost $300+ each</li>
+      <li>Children caught in the middle of adult conflict</li>
+      <li>Pattern blindness — you can't see the cycle when you're in it</li>
+      <li>Escalation spirals that could have been contained with structure</li>
+    </ul>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-inner">
+    <div class="section-label" style="text-align:center;">What ClearBound Does</div>
+    <h2>Structure before escalation</h2>
+    <p style="text-align:center; color:#64748b; font-size:17px; margin-bottom:56px; max-width:600px; margin-left:auto; margin-right:auto;">Four disciplines that protect your communication, your record, and your children.</p>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <h3>Communication Containment</h3>
+        <p>Evaluate whether to engage. Restructure reactive messages into neutral, agreement-aligned responses. Stop sending things you'll regret.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📋</div>
+        <h3>Documentation Discipline</h3>
+        <p>Generate clean, neutral, date-ready log entries. Separate observation from interpretation. Build records a professional would respect.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔍</div>
+        <h3>Pattern Recognition</h3>
+        <p>Identify recurring escalation cycles, agreement strain, and behavioral themes within your submitted entries. See what you can't see in the moment.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⚖️</div>
+        <h3>Escalation Governance</h3>
+        <p>Educational risk assessment (Low / Moderate / High) with proportionate next-step guidance. Contain before you escalate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="how-inner">
+    <div class="section-label" style="text-align:center;">How It Works</div>
+    <h2>Simple. Structured. Private.</h2>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <h3>Paste the message or situation</h3>
+        <p>Copy the co-parent message, your draft response, or describe the situation. Include agreement excerpts if relevant.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <h3>Get structured, court-aware analysis</h3>
+        <p>ClearBound returns a fixed-format response: agreement alignment, risk level, neutral revision, documentation entry, and educational guidance — every time.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>
+        <h3>Export and act with confidence</h3>
+        <p>Copy your structured output. Send the contained response. Save the documentation. Build your record over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <h2>Built on recognized national standards</h2>
+  <p>ClearBound anchors every output to established court-aware and trauma-informed frameworks — not opinions, not ideology.</p>
+  <div class="trust-logos">
+    <div class="trust-item">AFCC Guidelines</div>
+    <div class="trust-item">APA Standards</div>
+    <div class="trust-item">SAMHSA Framework</div>
+    <div class="trust-item">BIFF Communication</div>
+    <div class="trust-item">Federal Rules of Evidence</div>
+  </div>
+</section>
+
+<section class="roi">
+  <h2>The math is simple</h2>
+  <p>If ClearBound prevents <em>one unnecessary attorney call</em>, <em>one reactive message that gets screenshotted</em>, or <em>one escalation that triggers a motion</em> — it has paid for itself for the entire year. Most users report value in the <em>first week</em>.</p>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="section-label">Pricing</div>
+  <h2>Start protecting your communication today</h2>
+  <p>No contracts. No commitments. Cancel anytime.</p>
+  <div class="price-card">
+    <div class="price-badge">Founding Member — Limited to 20</div>
+    <div class="price-amount">$99 <span>/month</span></div>
+    <div class="price-desc">Lock in the founding rate. Full access. Structured feedback shapes the product.</div>
+    <ul class="price-features">
+      <li>Unlimited structured analysis sessions</li>
+      <li>Agreement-aligned communication review</li>
+      <li>Escalation risk assessment</li>
+      <li>BIFF-informed tone guidance</li>
+      <li>Neutral documentation generation</li>
+      <li>Session-based pattern recognition</li>
+      <li>Copy & export all outputs</li>
+      <li>7-day free trial included</li>
+    </ul>
+    <a href="#" class="price-cta">Start Free 7-Day Trial →</a>
+    <div class="price-note">Rate locks for 6 months. Standard rate: $149/month.</div>
+  </div>
+</section>
+
+<section class="founder">
+  <div class="founder-inner">
+    <div class="section-label">From the Founder</div>
+    <h2>Built from experience, not theory</h2>
+    <div class="founder-text">
+      <p>ClearBound was born from years of frontline experience in high-conflict family systems — as a parenting coordinator, divorce coach, and parent coach working directly with families in crisis.</p>
+      <p>I've seen what reactive communication costs: financially, emotionally, and most importantly, to children. I built ClearBound because I know that structure prevents escalation, discipline protects records, and containment protects kids.</p>
+      <p>This isn't legal advice. This isn't therapy. This is the structured discipline that sits between impulse and action — the tool I wish every parent in conflict had access to.</p>
+    </div>
+    <div class="founder-name">Keith Kosierowski</div>
+    <div class="founder-title">Founder, ClearBound &bull; Parenting Coordinator &bull; Divorce & Parent Coach</div>
+  </div>
+</section>
+
+<section class="disclaimer">
+  <p>ClearBound is an educational decision-support tool. It does not provide legal advice, therapy, or diagnostic assessment. It does not replace attorneys, therapists, or court authority. All outputs are educational and structured using principles consistent with nationally recognized parenting coordination and structured communication standards. Users are responsible for verifying agreement language and applicable law with qualified professionals.</p>
+</section>
+
+<footer>
+  <p>&copy; 2026 ClearBound. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
